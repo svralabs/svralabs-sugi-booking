@@ -1,0 +1,155 @@
+/* Base Styles */
+:root {
+  --primary: #6366f1;
+  --on-primary: #ffffff;
+  --on-surface-variant: #a8a29e;
+  --outline: #79747e;
+  --container-max: 1200px;
+  --margin-mobile: 1rem;
+  --margin-desktop: 2rem;
+  --section-gap: 8rem;
+  --gutter: 2rem;
+}
+
+.ambient-drift {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, #1e1b4b 0%, #030712 100%);
+}
+
+.mesh-gradient {
+  background: radial-gradient(circle at center, #1e1b4b 0%, #030712 100%);
+  opacity: 0.5;
+}
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.liquid-glass-strong {
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.monochrome-img {
+  filter: grayscale(100%) contrast(150%);
+}
+
+/* Typography */
+.font-display-lg {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.font-display-lg-mobile {
+  font-size: 3rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.font-headline-md {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-weight: 500;
+}
+
+.font-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.font-body-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.font-code-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+}
+
+.font-code-sm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* Text Colors */
+.text-primary {
+  color: var(--primary);
+}
+
+.text-on-primary {
+  color: var(--on-primary);
+}
+
+.text-on-surface-variant {
+  color: var(--on-surface-variant);
+}
+
+.text-outline {
+  color: var(--outline);
+}
+
+/* Layout */
+.max-w-container-max {
+  max-width: var(--container-max);
+}
+
+.px-margin-mobile {
+  padding-left: var(--margin-mobile);
+  padding-right: var(--margin-mobile);
+}
+
+.px-margin-desktop {
+  padding-left: var(--margin-desktop);
+  padding-right: var(--margin-desktop);
+}
+
+.py-section-gap {
+  padding-top: var(--section-gap);
+  padding-bottom: var(--section-gap);
+}
+
+.gap-gutter {
+  gap: var(--gutter);
+}
+
+/* Transitions */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.hover\:opacity-90:hover {
+  opacity: 0.9;
+}
+
+.hover\:bg-white\/10:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.hover\:text-primary:hover {
+  color: var(--primary);
+}
+
+.active\:scale-95:active {
+  transform: scale(0.95);
+}

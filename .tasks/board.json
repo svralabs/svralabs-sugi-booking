@@ -1,27 +1,26 @@
 {
   "project_name": "svralabs-sugi-booking",
-  "architecture_summary": "Modular React app. Pages in src/pages/. Shared components in src/components/. Routing via React Router. Tailwind CSS for styling. No state management lib; use React context for global state. Static assets in public/. API mocks in src/mocks/ for dev. Build with Vite.",
+  "architecture_summary": "Modular React app. Pages in src/pages/. Shared components in src/components/. CSS modules for styling. React Router v6 for navigation. No state management lib (use React context for global state).",
   "tickets": [
     {
       "id": "TASK-001",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Create landing page (src/pages/Landing.jsx)",
+      "title": "Create landing page (sugi.dev_landing_page_integrated)",
       "source_screen": "sugi.dev_landing_page_integrated",
-      "description": "Convert Stitch screen to React. Extract hero, marquee, explore, services, footer sections. Use Tailwind classes from design. Responsive breakpoints match Stitch.",
+      "description": "Convert Stitch HTML to React component. Extract hero section, marquee, service cards, footer. Use CSS modules for styling. Keep exact layout, spacing, colors.",
       "target_files": [
-        "src/pages/Landing.jsx",
+        "src/pages/LandingPage.jsx",
         "src/components/HeroSection.jsx",
-        "src/components/MarqueeSection.jsx",
-        "src/components/ExploreSection.jsx",
-        "src/components/ServicesSection.jsx",
-        "src/components/FooterSection.jsx"
+        "src/components/Marquee.jsx",
+        "src/components/ServiceCard.jsx",
+        "src/styles/LandingPage.module.css"
       ],
       "acceptance_criteria": [
         "Pixel-perfect match to Stitch screen",
-        "Mobile/desktop responsive",
+        "Responsive (mobile, tablet, desktop)",
         "No console errors",
-        "Static assets load from public/"
+        "Static data only (no API calls)"
       ],
       "status": "DONE"
     },
@@ -29,19 +28,20 @@
       "id": "TASK-002",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Create portfolio page (src/pages/Portfolio.jsx)",
-      "source_screen": "sugi.dev_portfolio_home_final",
-      "description": "Build portfolio grid. Extract work items from Stitch. Add filter buttons. Use CSS Grid for layout. Hover effects match design.",
+      "title": "Create about page (sugi.dev_about_page)",
+      "source_screen": "sugi.dev_about_page",
+      "description": "Convert Stitch HTML to React component. Extract about section, stats, team showcase. Use CSS modules. Keep exact typography, spacing, hover effects.",
       "target_files": [
-        "src/pages/Portfolio.jsx",
-        "src/components/WorkGrid.jsx",
-        "src/components/FilterButtons.jsx"
+        "src/pages/AboutPage.jsx",
+        "src/components/StatsSection.jsx",
+        "src/components/TeamShowcase.jsx",
+        "src/styles/AboutPage.module.css"
       ],
       "acceptance_criteria": [
-        "Grid matches Stitch layout",
-        "Filter buttons functional",
-        "Hover states match design",
-        "Images load from public/portfolio/"
+        "Pixel-perfect match to Stitch screen",
+        "Responsive",
+        "No console errors",
+        "Static data only"
       ],
       "status": "DONE"
     },
@@ -49,19 +49,20 @@
       "id": "TASK-003",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Create about page (src/pages/About.jsx)",
-      "source_screen": "sugi.dev_about_page",
-      "description": "Convert Stitch about section. Extract bio text, stats, team photos. Use Tailwind prose for typography. Responsive image grid.",
+      "title": "Create services page (services_sugi.dev)",
+      "source_screen": "services_sugi.dev",
+      "description": "Convert Stitch HTML to React component. Extract service cards grid, project showcase, inquiry form. Use CSS modules. Keep exact layout, animations, form fields.",
       "target_files": [
-        "src/pages/About.jsx",
-        "src/components/TeamGrid.jsx",
-        "src/components/StatsSection.jsx"
+        "src/pages/ServicesPage.jsx",
+        "src/components/ProjectShowcase.jsx",
+        "src/components/InquiryForm.jsx",
+        "src/styles/ServicesPage.module.css"
       ],
       "acceptance_criteria": [
-        "Text content matches Stitch",
-        "Stats animate on scroll",
-        "Team photos responsive",
-        "No layout shift on load"
+        "Pixel-perfect match to Stitch screen",
+        "Responsive",
+        "Form validation (client-side only)",
+        "No console errors"
       ],
       "status": "DONE"
     },
@@ -69,19 +70,20 @@
       "id": "TASK-004",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Create booking flow pages (src/pages/SearchResults.jsx, BookingDetails.jsx)",
-      "source_screen": "search_results_sugi_booking, booking_details_sugi_booking",
-      "description": "Build search results grid. Add filters/sort. Create booking details page with form. Use Tailwind forms. Mock API calls for availability.",
+      "title": "Create search results page (search_results_sugi_booking)",
+      "source_screen": "search_results_sugi_booking",
+      "description": "Convert Stitch HTML to React component. Extract search filters, results grid, pagination. Use CSS modules. Keep exact layout, filter interactions, card hover effects.",
       "target_files": [
         "src/pages/SearchResults.jsx",
-        "src/pages/BookingDetails.jsx",
-        "src/mocks/bookingApi.js"
+        "src/components/SearchFilters.jsx",
+        "src/components/ResultCard.jsx",
+        "src/styles/SearchResults.module.css"
       ],
       "acceptance_criteria": [
-        "Search results match Stitch layout",
-        "Filters functional",
-        "Booking form validates inputs",
-        "Mock API returns sample data"
+        "Pixel-perfect match to Stitch screen",
+        "Responsive",
+        "Filter interactions work (no API calls, static data)",
+        "No console errors"
       ],
       "status": "DONE"
     },
@@ -89,19 +91,20 @@
       "id": "TASK-005",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Create admin dashboard (src/pages/AdminDashboard.jsx)",
-      "source_screen": "devos_engineering_dashboard, admin_data_master_sugi_booking",
-      "description": "Build admin layout. Add data tables for bookings, users, services. Use Tailwind table components. Mock admin API endpoints.",
+      "title": "Create booking details page (booking_details_sugi_booking)",
+      "source_screen": "booking_details_sugi_booking",
+      "description": "Convert Stitch HTML to React component. Extract booking summary, customer info, payment details, timeline. Use CSS modules. Keep exact layout, accordion interactions, status badges.",
       "target_files": [
-        "src/pages/AdminDashboard.jsx",
-        "src/components/DataTable.jsx",
-        "src/mocks/adminApi.js"
+        "src/pages/BookingDetails.jsx",
+        "src/components/BookingSummary.jsx",
+        "src/components/Timeline.jsx",
+        "src/styles/BookingDetails.module.css"
       ],
       "acceptance_criteria": [
-        "Tables match Stitch design",
-        "Pagination functional",
-        "Mock data loads on mount",
-        "Responsive sidebar"
+        "Pixel-perfect match to Stitch screen",
+        "Responsive",
+        "Accordion interactions work (static data)",
+        "No console errors"
       ],
       "status": "DONE"
     },
@@ -109,19 +112,21 @@
       "id": "TASK-006",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Create shared UI components (src/components/)",
-      "source_screen": "button_showcase_component_reference, badge_showcase_component_reference, devos_table_components_reference",
-      "description": "Extract reusable components. Build Button, Badge, Table. Use Tailwind variants. Support all Stitch states (hover, active, disabled).",
+      "title": "Create admin dashboard (admin_data_master_sugi_booking)",
+      "source_screen": "admin_data_master_sugi_booking",
+      "description": "Convert Stitch HTML to React component. Extract sidebar, stats cards, data tables, charts. Use CSS modules. Keep exact layout, table sorting, chart placeholders.",
       "target_files": [
-        "src/components/Button.jsx",
-        "src/components/Badge.jsx",
-        "src/components/Table.jsx"
+        "src/pages/AdminDashboard.jsx",
+        "src/components/Sidebar.jsx",
+        "src/components/StatsCard.jsx",
+        "src/components/DataTable.jsx",
+        "src/styles/AdminDashboard.module.css"
       ],
       "acceptance_criteria": [
-        "Components match Stitch styles",
-        "All variants functional",
-        "Props documented in JSDoc",
-        "No external dependencies"
+        "Pixel-perfect match to Stitch screen",
+        "Responsive",
+        "Table sorting works (static data)",
+        "No console errors"
       ],
       "status": "DONE"
     },
@@ -129,19 +134,23 @@
       "id": "TASK-007",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Create contact and inquiry forms (src/pages/Contact.jsx, Inquiry.jsx)",
-      "source_screen": "contact_clean_background, project_inquiry_clean_background",
-      "description": "Build contact form. Add inquiry form. Use Tailwind forms. Add client-side validation. Mock form submission.",
+      "title": "Create shared UI components",
+      "source_screen": "",
+      "description": "Extract reusable components from all screens. Create: Button, Badge, Card, Modal, Input, Dropdown. Use CSS modules. Keep exact styling, hover/focus states, accessibility attributes.",
       "target_files": [
-        "src/pages/Contact.jsx",
-        "src/pages/Inquiry.jsx",
-        "src/mocks/formApi.js"
+        "src/components/Button.jsx",
+        "src/components/Badge.jsx",
+        "src/components/Card.jsx",
+        "src/components/Modal.jsx",
+        "src/components/Input.jsx",
+        "src/components/Dropdown.jsx",
+        "src/styles/components.module.css"
       ],
       "acceptance_criteria": [
-        "Forms match Stitch layout",
-        "Validation errors show inline",
-        "Mock submission logs to console",
-        "No page reload on submit"
+        "Components match Stitch design system",
+        "Props for variants (primary/secondary, sizes, etc.)",
+        "Accessibility attributes (aria-labels, keyboard nav)",
+        "No console errors"
       ],
       "status": "DONE"
     },
@@ -151,23 +160,25 @@
       "model": "hermes-auto",
       "title": "App shell, navigation bar, and router wiring (src/App.jsx)",
       "source_screen": "",
-      "description": "Set up React Router. Create app shell with navbar/footer. Add routes for all pages. Implement mobile menu. Lazy load pages.",
+      "description": "Create main app shell. Add navigation bar. Set up React Router v6 routes for all pages. Add 404 page. Implement responsive layout (header, main, footer).",
       "target_files": [
         "src/App.jsx",
         "src/components/Navbar.jsx",
         "src/components/Footer.jsx",
-        "src/routes.js"
+        "src/routes.jsx",
+        "src/pages/NotFound.jsx",
+        "src/styles/App.module.css"
       ],
       "acceptance_criteria": [
-        "All routes functional",
-        "Navbar matches Stitch design",
-        "Mobile menu works",
-        "Pages lazy load",
-        "404 page exists"
+        "All routes work (no 404s for defined routes)",
+        "Navigation bar matches Stitch design",
+        "Responsive layout (mobile menu for small screens)",
+        "Active route highlighting",
+        "No console errors"
       ],
       "status": "DONE"
     }
   ],
   "status": "IN_PROGRESS",
-  "updated_at": "2026-08-20 12:43:35"
+  "updated_at": "2026-08-20 14:26:31"
 }

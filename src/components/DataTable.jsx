@@ -1,119 +1,67 @@
-import { useState, useEffect } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
 
-export default function DataTable({ fetchData, columns }) {
-  const [data, setData] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [loading, setLoading] = useState(true);
+const DataTable = ({ data, columns }) => {
+  const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
-  useEffect(() => {
-    const loadData = async () => {
-      setLoading(true);
-      const result = await fetchData(currentPage);
-      setData(result.data);
-      setTotalPages(Math.ceil(result.total / result.limit));
-      setLoading(false);
-    };
-    loadData();
-  }, [fetchData, currentPage]);
+  const sortedData = React.useMemo(() => {
+    if (!sortConfig.key) return data;
 
-  const handlePageChange = (page) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page);
+    return [...data].sort((a, b) => {
+      if (a[sortConfig.key] < b[sortConfig.key]) {
+        return sortConfig.direction === 'asc' ? -1 : 1;
+      }
+      if (a[sortConfig.key] > b[sortConfig.key]) {
+        return sortConfig.direction === 'asc' ? 1 : -1;
+      }
+      return 0;
+    });
+  }, [data, sortConfig]);
+
+  const requestSort = (key) => {
+    let direction = 'asc';
+    if (sortConfig.key === key && sortConfig.direction === 'asc') {
+      direction = 'desc';
     }
+    setSortConfig({ key, direction });
   };
-
-  if (loading) {
-    return <div className="text-center py-8">Loading...</div>;
-  }
 
   return (
     <div className="overflow-x-auto">
-      <table className="min-w-full divide-y divide-outline-variant/20">
-        <thead className="bg-surface-container-low">
-          <tr>
+      <table className="min-w-full bg-surface-container-lowest rounded-xl shadow-[0_8px_24px_rgba(85,99,71,0.04)]">
+        <thead>
+          <tr className="bg-surface-container-highest">
             {columns.map((column) => (
               <th
                 key={column.key}
-                className="px-6 py-3 text-left text-xs font-medium text-tertiary uppercase tracking-wider"
+                className="px-6 py-4 text-left text-sm font-medium text-on-surface-variant uppercase tracking-wider cursor-pointer"
+                onClick={() => requestSort(column.key)}
               >
-                {column.title}
+                <div className="flex items-center">
+                  {column.label}
+                  {sortConfig.key === column.key && (
+                    <span className="material-symbols-outlined ml-1">
+                      {sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward'}
+                    </span>
+                  )}
+                </div>
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="bg-surface divide-y divide-outline-variant/20">
-          {data.map((item) => (
-            <tr key={item.id}>
+        <tbody>
+          {sortedData.map((row, index) => (
+            <tr key={index} className="hover:bg-surface-container-lowest transition-colors">
               {columns.map((column) => (
                 <td key={column.key} className="px-6 py-4 whitespace-nowrap text-sm text-on-surface">
-                  {item[column.key]}
+                  {row[column.key]}
                 </td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
-      <div className="flex items-center justify-between py-4">
-        <div className="flex-1 flex justify-between sm:hidden">
-          <button
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className="relative inline-flex items-center px-4 py-2 border border-outline-variant/20 text-sm font-medium rounded-md text-on-surface bg-surface-container-low hover:bg-surface-container-high"
-          >
-            Previous
-          </button>
-          <button
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-            className="ml-3 relative inline-flex items-center px-4 py-2 border border-outline-variant/20 text-sm font-medium rounded-md text-on-surface bg-surface-container-low hover:bg-surface-container-high"
-          >
-            Next
-          </button>
-        </div>
-        <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm text-tertiary">
-              Showing <span className="font-medium">{currentPage}</span> to <span className="font-medium">{totalPages}</span> of{' '}
-              <span className="font-medium">{totalPages}</span> pages
-            </p>
-          </div>
-          <div>
-            <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
-              <button
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-outline-variant/20 bg-surface-container-low text-sm font-medium text-on-surface hover:bg-surface-container-high"
-              >
-                <span className="sr-only">Previous</span>
-                <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                <button
-                  key={page}
-                  onClick={() => handlePageChange(page)}
-                  className={`relative inline-flex items-center px-4 py-2 border border-outline-variant/20 text-sm font-medium ${
-                    currentPage === page
-                      ? 'bg-ember text-on-primary-container'
-                      : 'bg-surface-container-low text-on-surface hover:bg-surface-container-high'
-                  }`}
-                >
-                  {page}
-                </button>
-              ))}
-              <button
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-outline-variant/20 bg-surface-container-low text-sm font-medium text-on-surface hover:bg-surface-container-high"
-              >
-                <span className="sr-only">Next</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </nav>
-          </div>
-        </div>
-      </div>
     </div>
   );
-}
+};
+
+export default DataTable;

@@ -1,0 +1,485 @@
+/* Base Styles */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px);
+}
+
+.navContent {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #556347;
+  letter-spacing: -0.05em;
+}
+
+.navLinks {
+  display: none;
+  gap: 32px;
+  align-items: center;
+}
+
+.navLink {
+  color: #454840;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 4px;
+  transition: all 300ms ease-out;
+}
+
+.navLinkActive {
+  color: #556347;
+  border-bottom-color: #556347;
+}
+
+.navLink:hover {
+  transform: scale(1.02);
+}
+
+.navLink:active {
+  transform: scale(0.95);
+}
+
+.navButtons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navButton {
+  color: #454840;
+  padding: 8px 16px;
+  transition: all 300ms ease-out;
+}
+
+.navButton:hover {
+  color: #556347;
+  transform: scale(1.02);
+}
+
+.navButton:active {
+  transform: scale(0.95);
+}
+
+.signupButton {
+  background: linear-gradient(to bottom right, #556347, #6a7a5a);
+  color: white;
+  padding: 8px 24px;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(85, 99, 71, 0.2);
+}
+
+.signupButton:hover {
+  transform: scale(1.02);
+}
+
+.signupButton:active {
+  transform: scale(0.95);
+}
+
+/* Header Styles */
+.header {
+  padding-top: 128px;
+  padding-bottom: 48px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+}
+
+.searchTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: #454840;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.searchHeading {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #1c1b1f;
+  letter-spacing: -0.02em;
+  margin-left: -4px;
+}
+
+.searchDetails {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #454840;
+  margin-top: 8px;
+}
+
+.modifyButton {
+  background-color: #f5f5f5;
+  color: #1c1b1f;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 300ms;
+}
+
+.modifyButton:hover {
+  background-color: #e7e7e7;
+}
+
+/* Main Content Styles */
+.mainContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.filtersSidebar {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.filtersContainer {
+  position: sticky;
+  top: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.filtersHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filtersTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1c1b1f;
+}
+
+.resetButton {
+  font-size: 14px;
+  color: #556347;
+  font-weight: 500;
+  transition: color 300ms;
+}
+
+.resetButton:hover {
+  color: #6a7a5a;
+}
+
+/* Price Range Styles */
+.priceRange {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.priceRangeTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1c1b1f;
+}
+
+.priceRangeSlider {
+  padding: 0 8px;
+}
+
+.sliderTrack {
+  height: 4px;
+  background-color: #e7e7e7;
+  border-radius: 9999px;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.sliderRange {
+  position: absolute;
+  height: 100%;
+  background-color: #556347;
+  border-radius: 9999px;
+}
+
+.sliderThumb {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background-color: white;
+  border-radius: 9999px;
+  border: 2px solid #556347;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.priceLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #454840;
+  font-weight: 500;
+}
+
+/* Departure Time Styles */
+.departureTime {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.departureTimeTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1c1b1f;
+}
+
+.timeOptions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.timeOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(122, 128, 117, 0.2);
+  background-color: #fafafa;
+  cursor: pointer;
+  transition: all 300ms;
+}
+
+.timeOption:hover {
+  border-color: rgba(85, 99, 71, 0.5);
+}
+
+.timeOptionActive {
+  border-color: #556347;
+  background-color: rgba(85, 99, 71, 0.1);
+}
+
+.timeIcon {
+  color: #454840;
+  margin-bottom: 4px;
+}
+
+.timeLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: #454840;
+}
+
+/* Airlines Styles */
+.airlines {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.airlinesTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1c1b1f;
+}
+
+.airlineOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.airlineOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.airlineCheckbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid #7a8075;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 300ms;
+}
+
+.airlineCheckbox:hover {
+  border-color: #556347;
+}
+
+.airlineCheckboxActive {
+  background-color: #556347;
+  border-color: #556347;
+}
+
+.airlineCheck {
+  color: white;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.airlineCheckboxActive .airlineCheck {
+  opacity: 1;
+}
+
+.airlineLabel {
+  font-size: 14px;
+  color: #454840;
+}
+
+.airlineLabelActive {
+  color: #1c1b1f;
+  font-weight: 500;
+}
+
+/* Results Grid Styles */
+.resultsGrid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sortOptions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sortLabel {
+  font-size: 14px;
+  color: #454840;
+}
+
+.sortSelect {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #7a8075;
+  background-color: white;
+  font-size: 14px;
+  color: #1c1b1f;
+}
+
+.resultCards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* Pagination Styles */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.paginationButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid #7a8075;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #454840;
+  transition: all 300ms;
+}
+
+.paginationButton:hover {
+  background-color: #f5f5f5;
+}
+
+.paginationButtonActive {
+  background-color: #556347;
+  color: white;
+  border-color: #556347;
+}
+
+.paginationInfo {
+  font-size: 14px;
+  color: #454840;
+}
+
+/* Responsive Styles */
+@media (min-width: 768px) {
+  .navLinks {
+    display: flex;
+  }
+
+  .headerContent {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .searchHeading {
+    font-size: 3.052rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mainContent {
+    flex-direction: row;
+    gap: 48px;
+  }
+
+  .filtersSidebar {
+    width: 25%;
+  }
+
+  .resultsGrid {
+    width: 75%;
+  }
+
+  .resultCards {
+    grid-template-columns: 1fr;
+  }
+}

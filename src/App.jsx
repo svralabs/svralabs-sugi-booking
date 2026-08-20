@@ -4,19 +4,17 @@ import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
 import ErrorBoundary from './components/ErrorBoundary';
-import Contact from './pages/Contact';
-import About from './pages/About';
-import Portfolio from './pages/Portfolio';
-import Landing from './pages/Landing';
+import ServicesPage from './pages/ServicesPage';
+import BookingDetails from './pages/BookingDetails';
+import AboutPage from './pages/AboutPage';
 import AdminDashboard from './pages/AdminDashboard';
 
 function ScreenBar() {
   const loc = useLocation();
   const navs = [
-    { path: '/', label: 'Contact' },
-    { path: '/about', label: 'About' },
-    { path: '/portfolio', label: 'Portfolio' },
-    { path: '/landing', label: 'Landing' },
+    { path: '/', label: 'ServicesPage' },
+    { path: '/bookingdetails', label: 'BookingDetails' },
+    { path: '/aboutpage', label: 'AboutPage' },
     { path: '/admindashboard', label: 'AdminDashboard' }
   ];
 
@@ -53,12 +51,11 @@ export default function App() {
               <ScreenBar />
               <div className="pt-10 min-h-screen">
                 <Routes>
-                  <Route path='/' element={<Contact />} />
-        <Route path='/about' element={<About />} />
-        <Route path='/portfolio' element={<Portfolio />} />
-        <Route path='/landing' element={<Landing />} />
+                  <Route path='/' element={<ServicesPage />} />
+        <Route path='/bookingdetails' element={<BookingDetails />} />
+        <Route path='/aboutpage' element={<AboutPage />} />
         <Route path='/admindashboard' element={<AdminDashboard />} />
-                  <Route path="*" element={<Contact />} />
+                  <Route path="*" element={<ServicesPage />} />
                 </Routes>
               </div>
             </BrowserRouter>

@@ -1,6 +1,6 @@
-import React from 'react';
+import styles from '../styles/LandingPage.module.css';
 
-export default function HeroSection() {
+const HeroSection = () => {
   return (
     <section className="min-h-screen flex flex-col items-center justify-center pt-32 text-center">
       <div className="mb-6 py-1 px-3 rounded-full border border-white/10 bg-white/5 inline-block">
@@ -36,4 +36,6 @@ export default function HeroSection() {
       </div>
     </section>
   );
-}
+};
+
+export default HeroSection;
