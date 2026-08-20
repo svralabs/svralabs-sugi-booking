@@ -1,31 +1,70 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import PromosManagementSugiAdmin2 from './pages/PromosManagementSugiAdmin2';
-import PromosDealsSugiBooking from './pages/PromosDealsSugiBooking';
-import BookingsManagementSugiAdmin from './pages/BookingsManagementSugiAdmin';
-import AdminDataMasterSugiBooking from './pages/AdminDataMasterSugiBooking';
-import ServicesManagementSugiAdmin from './pages/ServicesManagementSugiAdmin';
-import SettingsSugiAdmin from './pages/SettingsSugiAdmin';
-import UsersManagementSugiAdmin from './pages/UsersManagementSugiAdmin';
-import SearchResultsSugiBooking from './pages/SearchResultsSugiBooking';
-import BookingDetailsSugiBooking from './pages/BookingDetailsSugiBooking';
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { CartProvider } from './context/CartContext';
+import { ThemeProvider } from './context/ThemeContext';
+import ErrorBoundary from './components/ErrorBoundary';
+import Contact from './pages/Contact';
+import About from './pages/About';
+import Portfolio from './pages/Portfolio';
+import Landing from './pages/Landing';
+import AdminDashboard from './pages/AdminDashboard';
+
+function ScreenBar() {
+  const loc = useLocation();
+  const navs = [
+    { path: '/', label: 'Contact' },
+    { path: '/about', label: 'About' },
+    { path: '/portfolio', label: 'Portfolio' },
+    { path: '/landing', label: 'Landing' },
+    { path: '/admindashboard', label: 'AdminDashboard' }
+  ];
+
+  return (
+    <div className="fixed top-2 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 rounded-full px-3 py-1.5 shadow-2xl flex items-center gap-1.5 overflow-x-auto max-w-[95vw]">
+      <span className="text-[10px] font-bold text-violet-400 uppercase tracking-widest px-2 hidden sm:inline">Screens:</span>
+      {navs.map((n) => {
+        const active = loc.pathname === n.path;
+        return (
+          <Link
+            key={n.path}
+            to={n.path}
+            className={`px-3 py-1 text-xs font-semibold rounded-full transition-all whitespace-nowrap ${
+              active
+                ? 'bg-violet-600 text-white shadow-md shadow-violet-500/30'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800'
+            }`}
+          >
+            {n.label}
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path='/' element={<PromosManagementSugiAdmin2 />} />
-<Route path='/promos-management-sugi-admin-2' element={<PromosManagementSugiAdmin2 />} />
-<Route path='/promos-deals-sugi-booking' element={<PromosDealsSugiBooking />} />
-<Route path='/bookings-management-sugi-admin' element={<BookingsManagementSugiAdmin />} />
-<Route path='/admin-data-master-sugi-booking' element={<AdminDataMasterSugiBooking />} />
-<Route path='/services-management-sugi-admin' element={<ServicesManagementSugiAdmin />} />
-<Route path='/settings-sugi-admin' element={<SettingsSugiAdmin />} />
-<Route path='/users-management-sugi-admin' element={<UsersManagementSugiAdmin />} />
-<Route path='/search-results-sugi-booking' element={<SearchResultsSugiBooking />} />
-<Route path='/booking-details-sugi-booking' element={<BookingDetailsSugiBooking />} />
-        <Route path="*" element={<PromosManagementSugiAdmin2 />} />
-      </Routes>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <AuthProvider>
+        <CartProvider>
+          <ThemeProvider>
+            <BrowserRouter>
+              <ScreenBar />
+              <div className="pt-10 min-h-screen">
+                <Routes>
+                  <Route path='/' element={<Contact />} />
+        <Route path='/about' element={<About />} />
+        <Route path='/portfolio' element={<Portfolio />} />
+        <Route path='/landing' element={<Landing />} />
+        <Route path='/admindashboard' element={<AdminDashboard />} />
+                  <Route path="*" element={<Contact />} />
+                </Routes>
+              </div>
+            </BrowserRouter>
+          </ThemeProvider>
+        </CartProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

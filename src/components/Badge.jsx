@@ -1,10 +1,48 @@
 import React from 'react';
-export default function Badge({ children, variant = 'default', className = '' }) {
-  const variants = {
-    default: "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300",
-    success: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
-    warning: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
-    primary: "bg-primary/10 text-primary dark:text-primary-fixed"
+
+/**
+ * Badge component with various styles
+ * @param {Object} props - Component props
+ * @param {string} [props.variant='default'] - Badge variant (default, success, warning, error)
+ * @param {React.ReactNode} props.children - Badge content
+ * @returns {JSX.Element} Badge component
+ */
+export default function Badge({
+  variant = 'default',
+  children,
+}) {
+  const baseClasses = 'px-3 py-1 rounded-full text-xs font-medium';
+  const variantClasses = {
+    default: 'bg-ink-soft text-on-background',
+    success: 'bg-success text-on-success',
+    warning: 'bg-warning text-on-warning',
+    error: 'bg-error text-on-error',
   };
-  return <span className={`px-2.5 py-1 text-xs font-semibold rounded-full ${variants[variant] || variants.default} ${className}`}>{children}</span>;
+
+  const getClasses = () => {
+    let classes = baseClasses;
+    switch (variant) {
+      case 'default':
+        classes += ` ${variantClasses.default}`;
+        break;
+      case 'success':
+        classes += ` ${variantClasses.success}`;
+        break;
+      case 'warning':
+        classes += ` ${variantClasses.warning}`;
+        break;
+      case 'error':
+        classes += ` ${variantClasses.error}`;
+        break;
+      default:
+        classes += ` ${variantClasses.default}`;
+    }
+    return classes;
+  };
+
+  return (
+    <span className={getClasses()}>
+      {children}
+    </span>
+  );
 }

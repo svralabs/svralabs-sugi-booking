@@ -6,81 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SVRALABS — Sugi-Booking</title>
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script>
       tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "outline": "#75786f",
-                        "on-tertiary-fixed": "#261900",
-                        "error": "#ba1a1a",
-                        "surface": "#fbf9f8",
-                        "surface-tint": "#556347",
-                        "on-primary-container": "#515f43",
-                        "on-primary-fixed-variant": "#3d4b31",
-                        "error-container": "#ffdad6",
-                        "surface-container": "#f0eded",
-                        "primary-fixed": "#d8e8c4",
-                        "surface-bright": "#fbf9f8",
-                        "on-secondary-fixed": "#1b1c1c",
-                        "on-secondary": "#ffffff",
-                        "surface-container-lowest": "#ffffff",
-                        "tertiary-container": "#f4cf89",
-                        "on-error": "#ffffff",
-                        "tertiary-fixed-dim": "#e6c27d",
-                        "on-error-container": "#93000a",
-                        "surface-container-high": "#eae8e7",
-                        "surface-container-highest": "#e4e2e1",
-                        "outline-variant": "#c5c8bd",
-                        "secondary-container": "#e4e2e1",
-                        "primary-container": "#c9d9b6",
-                        "tertiary-fixed": "#ffdea3",
-                        "inverse-on-surface": "#f3f0f0",
-                        "on-surface": "#1b1c1c",
-                        "tertiary": "#755a20",
-                        "on-tertiary-container": "#72571d",
-                        "inverse-primary": "#bccca9",
-                        "inverse-surface": "#303030",
-                        "primary": "#556347",
-                        "on-primary-fixed": "#131f09",
-                        "on-tertiary-fixed-variant": "#5b4309",
-                        "on-tertiary": "#ffffff",
-                        "surface-dim": "#dcd9d9",
-                        "on-surface-variant": "#454840",
-                        "secondary": "#5f5e5e",
-                        "background": "#fbf9f8",
-                        "secondary-fixed-dim": "#c8c6c6",
-                        "on-secondary-container": "#656464",
-                        "surface-container-low": "#f6f3f2",
-                        "on-primary": "#ffffff",
-                        "surface-variant": "#e4e2e1",
-                        "secondary-fixed": "#e4e2e1",
-                        "primary-fixed-dim": "#bccca9",
-                        "on-secondary-fixed-variant": "#474747",
-                        "on-background": "#1b1c1c"
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "2xl": "1rem",
-                        "3xl": "1.5rem",
-                        "full": "9999px"
-                    },
-                    fontFamily: {
-                        "headline": ["Plus Jakarta Sans", "sans-serif"],
-                        "body": ["Inter", "sans-serif"],
-                        "label": ["Inter", "sans-serif"]
-                    }
-                }
-            }
-        };
+        theme: {
+          extend: {
+            colors: {
+              ink: '#0c0c0c', 
+              'ink-soft': '#141416', 
+              paper: '#ece7dd',
+              'paper-ink': '#1a1714', 
+              mist: '#d7e2ea', 
+              ember: '#ff5a1f', 
+              'ember-deep': '#c2410c',
+            },
+            fontFamily: { 
+              sans: ['Kanit', 'ui-sans-serif', 'system-ui', 'sans-serif'] 
+            },
+          },
+        },
+      };
     </script>
   </head>
   <body class="bg-background text-on-background min-h-screen">
