@@ -1,0 +1,158 @@
+{
+  "project_name": "svralabs-sugi-booking",
+  "architecture_summary": "Modular React app. Pages in src/pages/. Reuse layout components (Header, Footer, Marquee) from src/components/. React Router v6 for navigation. Tailwind CSS for styling. No state management lib (use React context for shared state).",
+  "tickets": [
+    {
+      "id": "TASK-001",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Create landing hero page (src/pages/LandingHero.jsx)",
+      "source_screen": "sugidev_hero_landing",
+      "description": "Convert Stitch HTML to React component. Extract hero text, CTA buttons, background image. Keep exact styling (spacing, typography, colors).",
+      "target_files": [
+        "src/pages/LandingHero.jsx",
+        "src/components/Button.jsx"
+      ],
+      "acceptance_criteria": [
+        "Component render without errors",
+        "Styling match Stitch screen pixel-perfect",
+        "CTA buttons link to # (placeholder for now)",
+        "Background image load from public/assets/"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-002",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Build explore showcase section (src/pages/ExploreShowcase.jsx)",
+      "source_screen": "sugidev_showcase_explore_section",
+      "description": "Convert Stitch grid layout to React. Extract card components, images, titles, descriptions. Reuse Button component from TASK-001.",
+      "target_files": [
+        "src/pages/ExploreShowcase.jsx",
+        "src/components/Card.jsx"
+      ],
+      "acceptance_criteria": [
+        "Grid layout responsive (3 columns desktop, 2 tablet, 1 mobile)",
+        "Card hover effects match Stitch",
+        "Images load from public/assets/",
+        "No console errors"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-003",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Implement services & projects page (src/pages/ServicesProjects.jsx)",
+      "source_screen": "sugidev_services_projects",
+      "description": "Convert Stitch tabbed interface to React. Tabs: Services, Projects. Extract tab content, images, text. Reuse Card component.",
+      "target_files": [
+        "src/pages/ServicesProjects.jsx",
+        "src/components/Tabs.jsx"
+      ],
+      "acceptance_criteria": [
+        "Tabs switch content without page reload",
+        "Active tab state persist",
+        "Content match Stitch screen",
+        "Mobile-friendly tab navigation"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-004",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Create marquee about section (src/components/Marquee.jsx)",
+      "source_screen": "sugidev_marquee_about_section",
+      "description": "Convert Stitch marquee animation to React. Extract scrolling text, speed, direction. Make reusable component for other pages.",
+      "target_files": [
+        "src/components/Marquee.jsx"
+      ],
+      "acceptance_criteria": [
+        "Marquee scroll horizontally at constant speed",
+        "Text match Stitch (font, size, color)",
+        "Pause on hover",
+        "No JS errors during animation"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-005",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Build footer section (src/components/Footer.jsx)",
+      "source_screen": "sugidev_collection_footer_section",
+      "description": "Convert Stitch footer to React. Extract links, social icons, copyright text. Make reusable component.",
+      "target_files": [
+        "src/components/Footer.jsx"
+      ],
+      "acceptance_criteria": [
+        "Footer sticky at page bottom",
+        "Links functional (placeholder # for now)",
+        "Social icons match Stitch design",
+        "Responsive layout (stacked on mobile)"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-006",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Create shared layout components (Header, Navigation)",
+      "source_screen": "",
+      "description": "Extract common layout elements from Stitch screens. Build Header with logo, nav links. Navigation bar for mobile/desktop.",
+      "target_files": [
+        "src/components/Header.jsx",
+        "src/components/Navigation.jsx"
+      ],
+      "acceptance_criteria": [
+        "Header fixed at top",
+        "Navigation collapse to hamburger menu on mobile",
+        "Logo link to home",
+        "Active route highlight"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-007",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Set up global styles and Tailwind config",
+      "source_screen": "",
+      "description": "Configure Tailwind CSS. Define color palette, typography, spacing from Stitch screens. Add global styles for body, links, buttons.",
+      "target_files": [
+        "tailwind.config.js",
+        "src/index.css"
+      ],
+      "acceptance_criteria": [
+        "Tailwind config match Stitch design tokens",
+        "Global styles apply consistently",
+        "No CSS conflicts with component styles",
+        "Dark mode disabled (not in Stitch screens)"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-008",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "App shell, navigation bar, and router wiring (src/App.jsx)",
+      "source_screen": "",
+      "description": "Set up React Router. Create routes for all pages. Integrate Header, Footer, Marquee components. Ensure 404 handling.",
+      "target_files": [
+        "src/App.jsx",
+        "src/main.jsx"
+      ],
+      "acceptance_criteria": [
+        "All routes load without errors",
+        "Navigation between pages work",
+        "Header/Footer appear on all pages",
+        "404 page redirect for unknown routes"
+      ],
+      "status": "DONE"
+    }
+  ],
+  "status": "IN_PROGRESS",
+  "updated_at": "2026-08-20 10:41:56"
+}
