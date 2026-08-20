@@ -5,18 +5,18 @@ import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import ServicesPage from './pages/ServicesPage';
-import SearchResults from './pages/SearchResults';
 import AboutPage from './pages/AboutPage';
 import LandingPage from './pages/LandingPage';
+import AdminDashboard from './pages/AdminDashboard';
 import PortfolioHome from './pages/PortfolioHome';
 
 function ScreenBar() {
   const loc = useLocation();
   const navs = [
     { path: '/', label: 'ServicesPage' },
-    { path: '/searchresults', label: 'SearchResults' },
     { path: '/aboutpage', label: 'AboutPage' },
     { path: '/landingpage', label: 'LandingPage' },
+    { path: '/admindashboard', label: 'AdminDashboard' },
     { path: '/portfoliohome', label: 'PortfolioHome' }
   ];
 
@@ -54,9 +54,9 @@ export default function App() {
               <div className="pt-10 min-h-screen">
                 <Routes>
                   <Route path='/' element={<ServicesPage />} />
-        <Route path='/searchresults' element={<SearchResults />} />
         <Route path='/aboutpage' element={<AboutPage />} />
         <Route path='/landingpage' element={<LandingPage />} />
+        <Route path='/admindashboard' element={<AdminDashboard />} />
         <Route path='/portfoliohome' element={<PortfolioHome />} />
                   <Route path="*" element={<ServicesPage />} />
                 </Routes>
