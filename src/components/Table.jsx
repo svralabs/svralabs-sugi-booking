@@ -1,19 +1,38 @@
 import React from 'react';
-export default function Table({ headers = [], rows = [], className = '' }) {
+
+const Table = ({ data, columns }) => {
   return (
-    <div className={`overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 ${className}`}>
-      <table className="w-full text-left text-sm">
-        <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-800">
-          <tr>{headers.map((h, i) => <th key={i} className="p-3.5">{h}</th>)}</tr>
+    <div className="overflow-x-auto">
+      <table className="min-w-full divide-y divide-mist/10">
+        <thead>
+          <tr>
+            {columns.map((column, index) => (
+              <th
+                key={index}
+                className="px-6 py-3 text-left text-xs font-medium text-mist uppercase tracking-wider"
+              >
+                {column.header}
+              </th>
+            ))}
+          </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-          {rows.map((row, rIdx) => (
-            <tr key={rIdx} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-              {row.map((cell, cIdx) => <td key={cIdx} className="p-3.5">{cell}</td>)}
+        <tbody className="divide-y divide-mist/10">
+          {data.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {columns.map((column, colIndex) => (
+                <td
+                  key={colIndex}
+                  className="px-6 py-4 whitespace-nowrap text-sm text-on-background"
+                >
+                  {row[column.accessor]}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
   );
-}
+};
+
+export default Table;

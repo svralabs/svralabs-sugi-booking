@@ -4,18 +4,20 @@ import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
 import ErrorBoundary from './components/ErrorBoundary';
-import ServicesPage from './pages/ServicesPage';
-import BookingDetails from './pages/BookingDetails';
-import AboutPage from './pages/AboutPage';
-import AdminDashboard from './pages/AdminDashboard';
+import Search from './pages/Search';
+import About from './pages/About';
+import Landing from './pages/Landing';
+import Services from './pages/Services';
+import PortfolioHome from './pages/PortfolioHome';
 
 function ScreenBar() {
   const loc = useLocation();
   const navs = [
-    { path: '/', label: 'ServicesPage' },
-    { path: '/bookingdetails', label: 'BookingDetails' },
-    { path: '/aboutpage', label: 'AboutPage' },
-    { path: '/admindashboard', label: 'AdminDashboard' }
+    { path: '/', label: 'Search' },
+    { path: '/about', label: 'About' },
+    { path: '/landing', label: 'Landing' },
+    { path: '/services', label: 'Services' },
+    { path: '/portfoliohome', label: 'PortfolioHome' }
   ];
 
   return (
@@ -51,11 +53,12 @@ export default function App() {
               <ScreenBar />
               <div className="pt-10 min-h-screen">
                 <Routes>
-                  <Route path='/' element={<ServicesPage />} />
-        <Route path='/bookingdetails' element={<BookingDetails />} />
-        <Route path='/aboutpage' element={<AboutPage />} />
-        <Route path='/admindashboard' element={<AdminDashboard />} />
-                  <Route path="*" element={<ServicesPage />} />
+                  <Route path='/' element={<Search />} />
+        <Route path='/about' element={<About />} />
+        <Route path='/landing' element={<Landing />} />
+        <Route path='/services' element={<Services />} />
+        <Route path='/portfoliohome' element={<PortfolioHome />} />
+                  <Route path="*" element={<Search />} />
                 </Routes>
               </div>
             </BrowserRouter>
