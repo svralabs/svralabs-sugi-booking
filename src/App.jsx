@@ -4,19 +4,19 @@ import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
 import ErrorBoundary from './components/ErrorBoundary';
-import Search from './pages/Search';
-import About from './pages/About';
-import Landing from './pages/Landing';
-import Services from './pages/Services';
+import ServicesPage from './pages/ServicesPage';
+import SearchResults from './pages/SearchResults';
+import AboutPage from './pages/AboutPage';
+import LandingPage from './pages/LandingPage';
 import PortfolioHome from './pages/PortfolioHome';
 
 function ScreenBar() {
   const loc = useLocation();
   const navs = [
-    { path: '/', label: 'Search' },
-    { path: '/about', label: 'About' },
-    { path: '/landing', label: 'Landing' },
-    { path: '/services', label: 'Services' },
+    { path: '/', label: 'ServicesPage' },
+    { path: '/searchresults', label: 'SearchResults' },
+    { path: '/aboutpage', label: 'AboutPage' },
+    { path: '/landingpage', label: 'LandingPage' },
     { path: '/portfoliohome', label: 'PortfolioHome' }
   ];
 
@@ -53,12 +53,12 @@ export default function App() {
               <ScreenBar />
               <div className="pt-10 min-h-screen">
                 <Routes>
-                  <Route path='/' element={<Search />} />
-        <Route path='/about' element={<About />} />
-        <Route path='/landing' element={<Landing />} />
-        <Route path='/services' element={<Services />} />
+                  <Route path='/' element={<ServicesPage />} />
+        <Route path='/searchresults' element={<SearchResults />} />
+        <Route path='/aboutpage' element={<AboutPage />} />
+        <Route path='/landingpage' element={<LandingPage />} />
         <Route path='/portfoliohome' element={<PortfolioHome />} />
-                  <Route path="*" element={<Search />} />
+                  <Route path="*" element={<ServicesPage />} />
                 </Routes>
               </div>
             </BrowserRouter>

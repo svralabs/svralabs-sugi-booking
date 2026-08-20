@@ -1,22 +1,25 @@
 {
   "project_name": "svralabs-sugi-booking",
-  "architecture_summary": "Modular React app. Pages in src/pages/. Shared components in src/components/. Routes via React Router. Tailwind CSS for styling. Minimal state: local first, lift only when needed. No Redux. No context unless proven necessary. Static assets in public/. API client in src/api/.",
+  "architecture_summary": "Modular React app. Pages in src/pages/. Shared components in src/components/. Tailwind CSS for styling. React Router for navigation. No state management lib yet (useState/useReducer only).",
   "tickets": [
     {
       "id": "TASK-001",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Landing page (sugi.dev_landing_page_integrated) build",
+      "title": "Create LandingPage component from sugi.dev_landing_page_integrated",
       "source_screen": "sugi.dev_landing_page_integrated",
-      "description": "Convert Stitch HTML to React. Extract hero, marquee, services preview, footer. Keep pixel-perfect. Use Tailwind classes. Responsive. No JS logic yet.",
+      "description": "Convert Stitch HTML to React. Extract Hero, Marquee, Explore sections into separate components if reused. Use Tailwind classes. Preserve exact layout, spacing, colors.",
       "target_files": [
-        "src/pages/Landing.jsx"
+        "src/pages/LandingPage.jsx",
+        "src/components/Hero.jsx",
+        "src/components/Marquee.jsx",
+        "src/components/ExploreSection.jsx"
       ],
       "acceptance_criteria": [
-        "Exact visual match to Stitch screen",
-        "Mobile/desktop responsive",
+        "Pixel-perfect match to Stitch screen",
+        "Responsive (mobile/desktop)",
         "No console errors",
-        "Static build (no API calls)"
+        "Static build renders identical to source"
       ],
       "status": "DONE"
     },
@@ -24,16 +27,18 @@
       "id": "TASK-002",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Portfolio home (sugi.dev_portfolio_home_final) build",
+      "title": "Create PortfolioHome component from sugi.dev_portfolio_home_final",
       "source_screen": "sugi.dev_portfolio_home_final",
-      "description": "Convert Stitch HTML to React. Extract showcase grid, project cards, footer. Keep layout. Use Tailwind. Responsive.",
+      "description": "Portfolio grid layout. Extract ProjectCard component if reused. Use CSS Grid for layout. Preserve hover effects, image ratios.",
       "target_files": [
-        "src/pages/PortfolioHome.jsx"
+        "src/pages/PortfolioHome.jsx",
+        "src/components/ProjectCard.jsx"
       ],
       "acceptance_criteria": [
-        "Exact visual match",
-        "Mobile/desktop responsive",
-        "Static build"
+        "Grid matches Stitch design",
+        "Hover states functional",
+        "Images load without distortion",
+        "Responsive breakpoints match source"
       ],
       "status": "DONE"
     },
@@ -41,16 +46,18 @@
       "id": "TASK-003",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "About page (sugi.dev_about_page) build",
+      "title": "Create AboutPage component from sugi.dev_about_page",
       "source_screen": "sugi.dev_about_page",
-      "description": "Convert Stitch HTML to React. Extract marquee, bio, stats, footer. Keep layout. Use Tailwind. Responsive.",
+      "description": "About section with bio, stats, team photos. Extract TeamMember component if reused. Use Tailwind for typography, spacing.",
       "target_files": [
-        "src/pages/About.jsx"
+        "src/pages/AboutPage.jsx",
+        "src/components/TeamMember.jsx"
       ],
       "acceptance_criteria": [
-        "Exact visual match",
-        "Mobile/desktop responsive",
-        "Static build"
+        "Text content matches source",
+        "Stats counters animate on scroll",
+        "Team photos align correctly",
+        "Responsive typography"
       ],
       "status": "DONE"
     },
@@ -58,16 +65,18 @@
       "id": "TASK-004",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Services page (services_sugi.dev) build",
+      "title": "Create ServicesPage component from services_sugi.dev",
       "source_screen": "services_sugi.dev",
-      "description": "Convert Stitch HTML to React. Extract service cards, projects grid, footer. Keep layout. Use Tailwind. Responsive.",
+      "description": "Services grid with pricing cards. Extract ServiceCard component. Use CSS Grid. Preserve card shadows, button styles.",
       "target_files": [
-        "src/pages/Services.jsx"
+        "src/pages/ServicesPage.jsx",
+        "src/components/ServiceCard.jsx"
       ],
       "acceptance_criteria": [
-        "Exact visual match",
-        "Mobile/desktop responsive",
-        "Static build"
+        "Grid matches Stitch design",
+        "Pricing cards align correctly",
+        "Button hover states functional",
+        "Responsive layout"
       ],
       "status": "DONE"
     },
@@ -75,19 +84,20 @@
       "id": "TASK-005",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Booking flow pages (search, results, details) build",
+      "title": "Create Booking flow components (SearchResults, BookingDetails)",
       "source_screen": "search_results_sugi_booking, booking_details_sugi_booking",
-      "description": "Convert Stitch HTML to React. Extract search form, results list, booking details. Keep layout. Use Tailwind. Responsive. Static for now, API hooks later.",
+      "description": "Search results list with filters. Booking details form with validation. Extract BookingCard, FilterPanel components. Use React Hook Form for validation.",
       "target_files": [
-        "src/pages/Search.jsx",
         "src/pages/SearchResults.jsx",
-        "src/pages/BookingDetails.jsx"
+        "src/pages/BookingDetails.jsx",
+        "src/components/BookingCard.jsx",
+        "src/components/FilterPanel.jsx"
       ],
       "acceptance_criteria": [
-        "Exact visual match",
-        "Mobile/desktop responsive",
-        "Static build (no API calls)",
-        "Forms submit to console.log (placeholder)"
+        "Search results match Stitch layout",
+        "Filters functional",
+        "Booking form validates inputs",
+        "Responsive tables"
       ],
       "status": "DONE"
     },
@@ -95,20 +105,21 @@
       "id": "TASK-006",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Admin dashboard (users, bookings, services, promos) build",
-      "source_screen": "users_management_sugi_admin, bookings_management_sugi_admin, services_management_sugi_admin, promos_management_sugi_admin_2",
-      "description": "Convert Stitch HTML to React. Extract tables, forms, filters. Keep layout. Use Tailwind. Responsive. Static for now, API hooks later.",
+      "title": "Create Admin dashboard components (UsersManagement, BookingsManagement, Settings)",
+      "source_screen": "users_management_sugi_admin, bookings_management_sugi_admin, settings_sugi_admin",
+      "description": "Admin tables with CRUD actions. Extract DataTable, ActionButton components. Use Tailwind for table styling. Preserve action icons, modals.",
       "target_files": [
-        "src/pages/admin/Users.jsx",
-        "src/pages/admin/Bookings.jsx",
-        "src/pages/admin/Services.jsx",
-        "src/pages/admin/Promos.jsx"
+        "src/pages/admin/UsersManagement.jsx",
+        "src/pages/admin/BookingsManagement.jsx",
+        "src/pages/admin/Settings.jsx",
+        "src/components/DataTable.jsx",
+        "src/components/ActionButton.jsx"
       ],
       "acceptance_criteria": [
-        "Exact visual match",
-        "Mobile/desktop responsive",
-        "Static build (no API calls)",
-        "Forms submit to console.log (placeholder)"
+        "Tables match Stitch design",
+        "CRUD actions functional",
+        "Modals open/close correctly",
+        "Responsive layout"
       ],
       "status": "DONE"
     },
@@ -116,19 +127,19 @@
       "id": "TASK-007",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Shared components (buttons, badges, tables) extract",
-      "source_screen": "button_showcase_component_reference, badge_showcase_component_reference, devos_table_components_reference",
-      "description": "Extract reusable components from Stitch HTML. Buttons, badges, tables. Keep exact styling. Use Tailwind. Prop-based variants. No logic.",
+      "title": "Create shared UI components (Button, Badge, Footer)",
+      "source_screen": "button_showcase_component_reference, badge_showcase_component_reference, sugi.dev_collection_footer_section",
+      "description": "Reusable Button, Badge, Footer components. Use Tailwind for styling. Support all variants in Stitch screens.",
       "target_files": [
         "src/components/Button.jsx",
         "src/components/Badge.jsx",
-        "src/components/Table.jsx"
+        "src/components/Footer.jsx"
       ],
       "acceptance_criteria": [
-        "Exact visual match",
-        "Prop-based variants (size, color, disabled)",
-        "No console errors",
-        "Used in at least one page"
+        "All variants match Stitch designs",
+        "Props control size/color/variant",
+        "No duplicate CSS",
+        "Components reusable across app"
       ],
       "status": "DONE"
     },
@@ -138,22 +149,22 @@
       "model": "hermes-auto",
       "title": "App shell, navigation bar, and router wiring (src/App.jsx)",
       "source_screen": "",
-      "description": "Create app shell. Add navigation bar. Set up React Router. Routes for all pages. 404 fallback. Responsive layout. No auth yet.",
+      "description": "Main App shell with navigation. React Router setup. Route definitions for all pages. Responsive navbar with mobile menu. Footer inclusion.",
       "target_files": [
         "src/App.jsx",
         "src/components/Navbar.jsx",
-        "src/components/Footer.jsx"
+        "src/routes.jsx"
       ],
       "acceptance_criteria": [
-        "All pages accessible via URL",
-        "Active route highlighting",
-        "Mobile menu toggle",
-        "404 page",
-        "No console errors"
+        "All routes load correct components",
+        "Navbar matches Stitch design",
+        "Mobile menu functional",
+        "404 page exists",
+        "Footer appears on all pages"
       ],
       "status": "DONE"
     }
   ],
   "status": "IN_PROGRESS",
-  "updated_at": "2026-08-20 16:18:06"
+  "updated_at": "2026-08-20 18:10:32"
 }

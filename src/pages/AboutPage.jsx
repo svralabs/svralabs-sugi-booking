@@ -1,30 +1,38 @@
 import React from 'react';
+import TeamMember from '../components/TeamMember';
 
-const About = () => {
-  const skills = ['TypeScript', 'React', 'Node', 'Go', 'Rust', 'Postgres', 'Palette'];
-  const timeline = [
-    { year: '2026', event: 'Independent — product & platform engineering' },
-    { year: '2023', event: 'Senior engineer, realtime collaboration team' },
-    { year: '2020', event: 'Frontend engineer, design systems' },
-    { year: '2018', event: 'First commit, first startup' },
-  ];
+const teamMembers = [
+  {
+    name: 'Sugi',
+    role: 'Founder',
+    imageUrl: 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg',
+  },
+  {
+    name: 'Jane Doe',
+    role: 'Lead Developer',
+    imageUrl: 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg',
+  },
+  {
+    name: 'John Smith',
+    role: 'UI/UX Designer',
+    imageUrl: 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg',
+  },
+];
 
+export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-black">
-      {/* Background */}
+    <div className="relative min-h-screen">
       <div className="fixed inset-0 z-0 bg-black">
         <img
           alt=""
-          className="bg-photo h-full w-full object-cover"
+          className="h-full w-full object-cover"
           src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"
         />
-        <div className="bg-sheen absolute inset-0"></div>
+        <div className="absolute inset-0 bg-sheen"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60"></div>
       </div>
 
-      {/* Content */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 py-6 lg:px-8 lg:py-8">
-        {/* Nav */}
         <nav className="flex items-center justify-between">
           <a className="flex items-center gap-2.5" href="hero.html">
             <span className="liquid-glass-strong flex h-8 w-8 items-center justify-center rounded-lg">
@@ -50,13 +58,11 @@ const About = () => {
           </div>
         </nav>
 
-        {/* Main Content */}
         <main className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Image Column */}
           <div className="liquid-glass relative overflow-hidden rounded-[2rem] lg:col-span-5 lg:row-span-2 min-h-[320px]">
             <img
               alt="Workspace"
-              className="img-mono absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
               src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
@@ -67,7 +73,6 @@ const About = () => {
             </div>
           </div>
 
-          {/* About Column */}
           <div className="liquid-glass-strong rounded-[2rem] p-8 lg:col-span-7">
             <div className="glass-content">
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/50">About</p>
@@ -77,36 +82,56 @@ const About = () => {
               <p className="mt-5 text-sm leading-relaxed text-white/60">
                 I've spent the last six years shipping products across startups and studios — equally at home in a design file and a terminal. I care about the details users never notice: the frame that never drops, the state that never gets stuck, the API that just makes sense.
               </p>
-              {/* Skills Tags */}
               <div className="mt-6 flex flex-wrap gap-2">
-                {skills.map((skill, index) => (
-                  <span key={index} className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] text-white/80">{skill}</span>
-                ))}
+                <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] text-white/80">TypeScript</span>
+                <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] text-white/80">React</span>
+                <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] text-white/80">Node</span>
+                <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] text-white/80">Go</span>
+                <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] text-white/80">Rust</span>
+                <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] text-white/80">Postgres</span>
+                <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] text-white/80">Palette</span>
               </div>
             </div>
           </div>
 
-          {/* Timeline Column */}
           <div className="liquid-glass rounded-[2rem] p-8 lg:col-span-7">
             <div className="glass-content">
               <p className="font-mono text-xs uppercase tracking-widest text-white/60">Timeline</p>
               <div className="mt-5 flex flex-col divide-y divide-white/10">
-                {timeline.map((item, index) => (
-                  <div key={index} className="flex items-baseline gap-5 py-3">
-                    <span className="font-mono text-sm text-white/40">{item.year}</span>
-                    <span className="text-sm text-white/85">{item.event}</span>
-                  </div>
+                <div className="flex items-baseline gap-5 py-3">
+                  <span className="font-mono text-sm text-white/40">2026</span>
+                  <span className="text-sm text-white/85">Independent — product &amp; platform engineering</span>
+                </div>
+                <div className="flex items-baseline gap-5 py-3">
+                  <span className="font-mono text-sm text-white/40">2023</span>
+                  <span className="text-sm text-white/85">Senior engineer, realtime collaboration team</span>
+                </div>
+                <div className="flex items-baseline gap-5 py-3">
+                  <span className="font-mono text-sm text-white/40">2020</span>
+                  <span className="text-sm text-white/85">Frontend engineer, design systems</span>
+                </div>
+                <div className="flex items-baseline gap-5 py-3">
+                  <span className="font-mono text-sm text-white/40">2018</span>
+                  <span className="text-sm text-white/85">First commit, first startup</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="liquid-glass rounded-[2rem] p-8 lg:col-span-12">
+            <div className="glass-content">
+              <p className="font-mono text-xs uppercase tracking-widest text-white/60">Team</p>
+              <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {teamMembers.map((member, index) => (
+                  <TeamMember key={index} {...member} />
                 ))}
               </div>
             </div>
           </div>
         </main>
 
-        {/* Footer line */}
         <p className="mt-10 text-center font-mono text-[11px] text-white/40">© 2026 sugi.dev — built at 60fps.</p>
       </div>
     </div>
   );
-};
-
-export default About;
+}
