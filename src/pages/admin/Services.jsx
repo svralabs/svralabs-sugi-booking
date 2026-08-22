@@ -6,6 +6,7 @@ const IMG = {
 }
 
 export default function Services() {
+  React.useEffect(() => { document.title = 'Sugi Booking - Services Management' }, [])
   return (
     <AdminShell active="services" headerSearch searchPlaceholder="Search services...">
       <main className="flex-1 overflow-y-auto pt-28 px-12 pb-24 bg-surface-container">

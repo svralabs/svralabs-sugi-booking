@@ -55,6 +55,7 @@ const RESULTS = [
 ]
 
 export default function SearchResults() {
+  React.useEffect(() => { document.title = 'Sugi Booking - Search Results' }, [])
   return (
     <div className="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
       <nav className="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(85,99,71,0.06)]">

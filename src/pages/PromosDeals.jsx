@@ -10,6 +10,7 @@ const TABS = ['All Promos', 'Flights', 'Buses', 'Hotels']
 const FOOTER_LINKS = ['About Us', 'Terms of Service', 'Privacy Policy', 'Customer Support']
 
 export default function PromosDeals() {
+  React.useEffect(() => { document.title = 'Sugi Booking - Promos & Deals' }, [])
   return (
     <div className="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
       <nav className="fixed top-0 left-0 w-full flex justify-between items-center px-12 py-5 max-w-full mx-auto glass-nav z-50 shadow-[0_20px_40px_rgba(85,99,71,0.06)]">

@@ -9,6 +9,7 @@ const ROWS = [
 ]
 
 export default function Bookings() {
+  React.useEffect(() => { document.title = 'Sugi Admin - Bookings' }, [])
   return (
     <AdminShell active="bookings" withProfile>
       <main className="flex-1 flex flex-col min-h-screen bg-surface">

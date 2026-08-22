@@ -2,6 +2,7 @@ import React from 'react'
 import AdminShell from '../../components/AdminShell.jsx'
 
 export default function Settings() {
+  React.useEffect(() => { document.title = 'Sugi Booking - Admin Settings' }, [])
   return (
     <AdminShell active="settings">
       <main className="flex-1 flex flex-col min-h-screen bg-surface relative">

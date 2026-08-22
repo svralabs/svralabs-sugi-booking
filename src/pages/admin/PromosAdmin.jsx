@@ -6,6 +6,7 @@ const IMG = {
 }
 
 export default function PromosAdmin() {
+  React.useEffect(() => { document.title = 'Sugi Admin - Promos & Vouchers' }, [])
   return (
     <AdminShell active="promos">
       <main className="flex-1 p-12 lg:p-16 max-w-[1600px] w-full bg-surface-container-low">

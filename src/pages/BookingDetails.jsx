@@ -9,6 +9,7 @@ const NAV = ['Flights', 'Buses', 'Hotels', 'Promos']
 const FOOTER_LINKS = ['About Us', 'Terms of Service', 'Privacy Policy', 'Customer Support']
 
 export default function BookingDetails() {
+  React.useEffect(() => { document.title = 'Sugi Booking - Booking Details Form' }, [])
   return (
     <div className="bg-surface font-body text-on-surface antialiased min-h-screen flex flex-col">
       <nav className="bg-[#f6f3f2] fixed top-0 left-0 w-full flex justify-between items-center px-12 py-5 max-w-full mx-auto z-50 shadow-[0_20px_40px_rgba(85,99,71,0.06)] font-headline text-sm tracking-tight">

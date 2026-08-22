@@ -12,6 +12,7 @@ const USERS = [
 ]
 
 export default function Users() {
+  React.useEffect(() => { document.title = 'Sugi Booking - User Management' }, [])
   return (
     <AdminShell active="users">
       <main className="p-12 flex-1 max-w-7xl mx-auto w-full">

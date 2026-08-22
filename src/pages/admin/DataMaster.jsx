@@ -18,6 +18,7 @@ const ACTIVITY = [
 ]
 
 export default function DataMaster() {
+  React.useEffect(() => { document.title = 'Sugi Booking - Data Master' }, [])
   return (
     <AdminShell active="dashboard" headerSearch searchPlaceholder="Search data...">
       <main className="flex-1 p-12 bg-background">
