@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const IMG = {
   resort: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDGdWfCilo-f7BclF0wrVu6Ll_iGQkKmyK4L8C4bX6aXQJfNKDZIHpQRu-votddw4gd7UBS4TSVCXX4KenfKfciJmnfFM3Bpyb-arO33449X12CLaZU0Asu84O-iKDzhEE6nJMsGGNC8bauxyRgPUoIYj-JLGz3rsajUkLVFStmvzuUeo_FsZLYvYM7vXHU7C5ltamItU-R1ExCKJeguWX7jYeNeaT-ubWXVQxwoHL2IqOvUpaOQkRe_8JLWOLV7UeZrFLpo8Z2yZM',
@@ -11,10 +12,10 @@ export default function BookingDetails() {
   return (
     <div className="bg-surface font-body text-on-surface antialiased min-h-screen flex flex-col">
       <nav className="bg-[#f6f3f2] fixed top-0 left-0 w-full flex justify-between items-center px-12 py-5 max-w-full mx-auto z-50 shadow-[0_20px_40px_rgba(85,99,71,0.06)] font-headline text-sm tracking-tight">
-        <div className="text-xl font-extrabold text-[#556347] tracking-tighter">Sugi Booking</div>
+        <Link to="/" className="text-xl font-extrabold text-[#556347] tracking-tighter">Sugi Booking</Link>
         <div className="hidden md:flex gap-8 items-center">
           {NAV.map((n) => (
-            <a key={n} className="text-[#454840] hover:text-[#556347] hover:scale-[1.02] transition-all duration-300 ease-out active:scale-95" href="#">{n}</a>
+            <Link key={n} to={n === 'Promos' ? '/promos' : '/'} className="text-[#454840] hover:text-[#556347] hover:scale-[1.02] transition-all duration-300 ease-out active:scale-95">{n}</Link>
           ))}
         </div>
         <div className="flex items-center gap-4">
@@ -184,8 +185,9 @@ export default function BookingDetails() {
       </main>
 
       <footer className="bg-[#f6f3f2] font-headline text-xs uppercase tracking-widest w-full flex flex-col md:flex-row justify-between items-center px-12 py-12 gap-8 mt-auto">
-        <div className="text-lg font-bold text-[#556347]">Sugi Booking</div>
+        <Link to="/" className="text-lg font-bold text-[#556347]">Sugi Booking</Link>
         <div className="flex flex-wrap justify-center gap-6">
+          <Link to="/admin/data-master" className="text-[#454840] hover:text-[#755a20] transition-colors duration-200">Admin</Link>
           {FOOTER_LINKS.map((l) => (
             <a key={l} className="text-[#454840] hover:text-[#755a20] transition-colors duration-200" href="#">{l}</a>
           ))}

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const IMG = {
   pool: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBwi6pwARhcIoMaaztKASjgDXYum69WUAB6pUpt4Lp-Q-opxyDB701hH9wPqvDORHaKCQ8fGZXcRf_V_5xmy_VBk-LyVvX90gc5I-1w3V6Zkkt-LLiLAqdVVTVzBrz3uDT_oDCa4eidaOegboZrIdEuSU748R7DZP3FeTjQirBRInnXuZIKtn9YPoMsRMbMM9xOWZIv48myTogqHX0s0lwnGmuICVQ5BPxGjPanYPN62eX4q_KyrZxwYU-uRFevdWt3wsMuvUbFJnw',
@@ -13,17 +14,17 @@ export default function PromosDeals() {
     <div className="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
       <nav className="fixed top-0 left-0 w-full flex justify-between items-center px-12 py-5 max-w-full mx-auto glass-nav z-50 shadow-[0_20px_40px_rgba(85,99,71,0.06)]">
         <div className="flex items-center gap-8">
-          <a className="text-xl font-extrabold text-[#556347] tracking-tighter font-headline" href="#">Sugi Booking</a>
+          <Link to="/" className="text-xl font-extrabold text-[#556347] tracking-tighter font-headline">Sugi Booking</Link>
           <div className="hidden md:flex items-center bg-surface-container-low rounded-md px-4 py-2 border border-outline-variant/15 focus-within:bg-surface-container-lowest focus-within:border-primary/20 transition-all">
             <span className="material-symbols-outlined text-on-surface-variant mr-2">search</span>
             <input className="bg-transparent border-none focus:ring-0 text-sm font-body text-on-surface placeholder:text-on-surface-variant/70 w-48 outline-none" placeholder="Search..." type="text" />
           </div>
         </div>
         <div className="hidden md:flex items-center gap-8 font-headline text-sm tracking-tight">
-          <a className="text-[#454840] hover:text-[#556347] hover:scale-[1.02] transition-all duration-300 ease-out" href="#">Flights</a>
-          <a className="text-[#454840] hover:text-[#556347] hover:scale-[1.02] transition-all duration-300 ease-out" href="#">Buses</a>
-          <a className="text-[#454840] hover:text-[#556347] hover:scale-[1.02] transition-all duration-300 ease-out" href="#">Hotels</a>
-          <a className="text-[#556347] font-semibold border-b-2 border-[#556347] pb-1 hover:scale-[1.02] transition-all duration-300 ease-out" href="#">Promos</a>
+          <Link to="/" className="text-[#454840] hover:text-[#556347] hover:scale-[1.02] transition-all duration-300 ease-out">Flights</Link>
+          <Link to="/" className="text-[#454840] hover:text-[#556347] hover:scale-[1.02] transition-all duration-300 ease-out">Buses</Link>
+          <Link to="/" className="text-[#454840] hover:text-[#556347] hover:scale-[1.02] transition-all duration-300 ease-out">Hotels</Link>
+          <Link to="/promos" className="text-[#556347] font-semibold border-b-2 border-[#556347] pb-1 hover:scale-[1.02] transition-all duration-300 ease-out">Promos</Link>
         </div>
         <div className="flex items-center gap-4">
           <a className="text-sm font-headline font-semibold text-primary hover:text-primary-container transition-colors" href="#">Login</a>
@@ -157,8 +158,9 @@ export default function PromosDeals() {
       </main>
 
       <footer className="w-full flex flex-col md:flex-row justify-between items-center px-12 py-12 gap-8 bg-[#f6f3f2] mt-auto">
-        <div className="text-lg font-bold text-[#556347] font-headline">Sugi Booking</div>
+        <Link to="/" className="text-lg font-bold text-[#556347] font-headline">Sugi Booking</Link>
         <div className="flex flex-wrap justify-center gap-6 font-headline text-xs uppercase tracking-widest">
+          <Link to="/admin/data-master" className="text-[#454840] hover:text-[#755a20] transition-colors duration-200">Admin</Link>
           {FOOTER_LINKS.map((l) => (
             <a key={l} className="text-[#454840] hover:text-[#755a20] transition-colors duration-200" href="#">{l}</a>
           ))}

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const IMG = {
   batik: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCzTefqRZlDfu6-FvAfmonrmS7eL0AMnJdORgDE63lNN3SUcnRFUMVzqw2gysn3-64C4YLeMwEC8WKfSXW4KxLrLUH7QyHM4OnY9Nfp6LnzlWhL3Rjw-4-7cTJpsKTbOlxYJSv822Rlu7ZrpcbRUQAC7owGgYVSqcRa_X30rAkiaRxoNmBfZk1Z2JsP1OIWng9RaHR2TQCZSJmEnkdWKlu0WKJvRfreetVQRZKMr-mHnFMv0K5dfPMJ-aGeN269EERLzrgQ3BemCdk',
@@ -62,17 +63,17 @@ export default function SearchResults() {
             <a className="text-xl font-extrabold text-[#556347] tracking-tighter font-headline" href="#">Sugi Booking</a>
             <div className="hidden md:flex gap-8 items-center font-headline text-sm tracking-tight">
               {NAV.map((n, i) => (
-                <a
+                <Link
                   key={n}
+                  to={n === 'Promos' ? '/promos' : '/'}
                   className={
                     i === 0
                       ? 'text-[#556347] font-semibold border-b-2 border-[#556347] pb-1 hover:scale-[1.02] transition-all duration-300 ease-out active:scale-95'
                       : 'text-[#454840] hover:text-[#556347] hover:scale-[1.02] transition-all duration-300 ease-out active:scale-95'
                   }
-                  href="#"
                 >
                   {n}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -213,7 +214,8 @@ export default function SearchResults() {
                     <p className="text-xs text-on-surface-variant mb-1">per adult</p>
                     <p className="font-headline font-bold text-2xl text-on-surface">{r.price}</p>
                   </div>
-                  <button
+                  <Link
+                    to="/booking-details"
                     className={`px-6 py-2.5 rounded-full font-headline font-semibold text-sm transition-all duration-300 w-full md:w-auto text-center ${
                       r.selectStyle === 'primary'
                         ? 'bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary'
@@ -221,7 +223,7 @@ export default function SearchResults() {
                     }`}
                   >
                     Select
-                  </button>
+                  </Link>
                 </div>
               </div>
               {r.extras.length > 0 && (
@@ -246,8 +248,9 @@ export default function SearchResults() {
       </main>
 
       <footer className="w-full flex flex-col md:flex-row justify-between items-center px-12 py-12 gap-8 bg-[#f6f3f2] mt-20">
-        <div className="text-lg font-bold text-[#556347] font-headline">Sugi Booking</div>
+        <Link to="/" className="text-lg font-bold text-[#556347] font-headline">Sugi Booking</Link>
         <div className="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-widest text-[#454840]">
+          <Link to="/admin/data-master" className="hover:text-[#755a20] transition-colors duration-200">Admin</Link>
           {['About Us', 'Terms of Service', 'Privacy Policy', 'Customer Support'].map((l) => (
             <a key={l} className="hover:text-[#755a20] transition-colors duration-200 opacity-100 hover:opacity-80" href="#">{l}</a>
           ))}
