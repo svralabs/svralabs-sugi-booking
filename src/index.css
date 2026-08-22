@@ -5,3 +5,26 @@
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.glass-nav {
+  background-color: rgba(251, 249, 248, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.btn-primary-gradient {
+  background: linear-gradient(135deg, #556347 0%, #c9d9b6 100%);
+  color: #ffffff;
+  transition: transform 0.3s ease-out;
+}
+.btn-primary-gradient:hover {
+  transform: scale(1.02);
+}
